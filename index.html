@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Valentine ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: relative;
+            transition: transform 0.1s ease-out;
+        }
+
+        .snoopy-container {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .snoopy-container.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .snoopy-gif {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .celebration {
+            font-size: 2em;
+            color: #d63384;
+            margin-top: 20px;
+            font-weight: bold;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 192, 203, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>❤️ Ma Chérie ❤️</h1>
+        <p class="question">Veux-tu être ma Valentine ?</p>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="btnYes">Oui ❤️</button>
+            <button class="btn btn-no" id="btnNo">Non</button>
+        </div>
+        
+        <div class="snoopy-container" id="snoopyContainer">
+            <img src="snoopy GIF by ARtestpage.gif" alt="Snoopy qui danse" class="snoopy-gif">
+            <div class="celebration">je t'aimeeeeeee habibi et desole d'avoir ete aigris aujourd'hui</div>
+        </div>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const snoopyContainer = document.getElementById('snoopyContainer');
+        const heartsContainer = document.getElementById('hearts');
+
+        // Créer des cœurs flottants
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Créer des cœurs toutes les 300ms
+        setInterval(createHeart, 300);
+
+        // Gestion du bouton Oui
+        btnYes.addEventListener('click', () => {
+            snoopyContainer.classList.add('show');
+            btnYes.style.display = 'none';
+            btnNo.style.display = 'none';
+            document.querySelector('.question').textContent = 'Merci d\'avoir dit oui ! ❤️';
+        });
+
+        // Gestion du bouton Non qui fuit
+        btnNo.addEventListener('mouseenter', (e) => {
+            const button = e.target;
+            const rect = button.getBoundingClientRect();
+            const buttonX = rect.left + rect.width / 2;
+            const buttonY = rect.top + rect.height / 2;
+            
+            // Obtenir la position du curseur
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            // Calculer la direction opposée
+            const deltaX = buttonX - mouseX;
+            const deltaY = buttonY - mouseY;
+            
+            // Distance pour le déplacement
+            const distance = 150;
+            const angle = Math.atan2(deltaY, deltaX);
+            
+            // Nouvelle position
+            const newX = Math.cos(angle) * distance;
+            const newY = Math.sin(angle) * distance;
+            
+            // Appliquer le déplacement
+            button.style.transform = `translate(${newX}px, ${newY}px)`;
+        });
+
+        // Réinitialiser la position quand le curseur s'éloigne
+        btnNo.addEventListener('mouseleave', (e) => {
+            const button = e.target;
+            button.style.transform = 'translate(0, 0)';
+        });
+
+        // Gestion du mouvement de la souris pour un effet plus fluide
+        document.addEventListener('mousemove', (e) => {
+            const rect = btnNo.getBoundingClientRect();
+            const buttonX = rect.left + rect.width / 2;
+            const buttonY = rect.top + rect.height / 2;
+            
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            // Distance entre le curseur et le centre du bouton
+            const distance = Math.sqrt(
+                Math.pow(mouseX - buttonX, 2) + Math.pow(mouseY - buttonY, 2)
+            );
+            
+            // Si le curseur est proche (dans un rayon de 100px)
+            if (distance < 100) {
+                const deltaX = buttonX - mouseX;
+                const deltaY = buttonY - mouseY;
+                
+                const angle = Math.atan2(deltaY, deltaX);
+                const moveDistance = 150 - distance; // Plus proche = plus de mouvement
+                
+                const newX = Math.cos(angle) * moveDistance;
+                const newY = Math.sin(angle) * moveDistance;
+                
+                btnNo.style.transform = `translate(${newX}px, ${newY}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
